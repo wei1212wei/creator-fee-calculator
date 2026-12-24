@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>Free Gumroad vs. Lemon Squeezy vs. Paddle vs. Polar vs. Stripe Fee Calculator (2026–2027)</title>
+  <meta name="description" content="Free 100% browser-local digital product & SaaS payout fee comparison calculator. Compare net take-home per sale, effective fee %, annual fee gap, and reverse target-net list prices across Gumroad, Lemon Squeezy, Paddle, Polar.sh, and Stripe." />
+  <link rel="canonical" href="https://wei1212wei.github.io/creator-fee-calculator/" />
+  <meta property="og:title" content="Gumroad vs. Lemon Squeezy vs. Paddle vs. Polar vs. Stripe Fee Calculator (2026–2027)" />
+  <meta property="og:description" content="See how much you actually keep on a $5, $19, or $49 digital product after platform fees, fixed charges, and international card surcharges — 100% locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/creator-fee-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Digital Product & SaaS Payout Fee Comparison Calculator (2026–2027)",
+    "url": "https://wei1212wei.github.io/creator-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#14b8a6; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .topbar { background:#020617; border-bottom:1px solid #1e293b; padding:10px 16px; font-size:13px; }
+    .topbar-inner { max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:#5eead4; }
+    .wrap { max-width:1200px; margin:0 auto; padding:24px 16px 60px; }
+    .badge { display:inline-block; background:#134e4a; color:#5eead4; border:1px solid #0f766e; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,33px); letter-spacing:-0.02em; }
+    .sub { margin:0 0 18px; color:var(--muted); max-width:860px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:380px 1fr; gap:20px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+    .panel h2 { margin:0 0 10px; font-size:15.5px; color:#5eead4; }
+    label.f { display:block; font-size:12.5px; font-weight:700; color:#cbd5e1; margin-top:10px; }
+    input[type="number"], input[type="range"] { width:100%; margin-top:4px; }
+    input[type="number"] { padding:8px 10px; background:#0f172a; color:#f8fafc; border:1px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; }
+    .quick-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .chip { background:#1e293b; color:#e2e8f0; border:1px solid var(--border); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--accent); color:#5eead4; }
+    .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+    @media (max-width:640px) { .kpi-row { grid-template-columns:1fr; } }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .kpi.hi { border-color:var(--accent); background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); }
+    .kpi-l { font-size:11.5px; text-transform:uppercase; color:#94a3b8; font-weight:700; }
+    .kpi-v { font-size:24px; font-weight:900; color:#fff; margin-top:3px; }
+    .kpi.hi .kpi-v { color:#5eead4; }
+    .kpi-s { font-size:12px; color:#cbd5e1; margin-top:3px; }
+    .tbl-wrap { overflow-x:auto; }
+    table.tbl { width:100%; border-collapse:collapse; font-size:13px; }
+    table.tbl th { text-align:left; padding:9px 8px; background:#020617; color:#94a3b8; font-size:11.5px; text-transform:uppercase; border-bottom:1px solid var(--border); }
+    table.tbl th.num, table.tbl td.num { text-align:right; }
+    table.tbl td { padding:9px 8px; border-bottom:1px solid #1e293b; }
+    .pill-mor { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:#134e4a; color:#5eead4; }
+    .pill-non { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:#3f1d2e; color:#fda4af; }
+    .pill-best { display:inline-block; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px; background:#f59e0b; color:#0f172a; margin-left:6px; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:9px; border:1px solid transparent; font-size:13px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-teal { background:var(--accent); color:#042f2e; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:#0f172a; color:#e2e8f0; border-color:var(--border); }
+    .cta { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; margin-top:16px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:16px; }
+    .cta p { margin:0 0 12px; color:#e2e8f0; font-size:13.5px; }
+    footer { margin-top:32px; padding-top:14px; border-top:1px solid #1e293b; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#5eead4; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Studio · Free Zero-Backend Maker Tools</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All Free Tools</a>
+        <a href="https://wei1212wei.github.io/creator-fee-calculator/" class="active">💳 Payout Fees</a>
+        <a href="https://wei1212wei.github.io/llm-token-cost-calculator/">🔢 LLM Cost</a>
+        <a href="https://wei1212wei.github.io/freelance-rate-calculator/">💰 Rate Calc</a>
+        <a href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/">🔍 MV3 Checker</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="badge">100% Browser-Local · Zero Sign-Up · 2026–2027 Merchant of Record vs. Stripe</div>
+    <h1>Gumroad vs. Lemon Squeezy vs. Paddle vs. Polar vs. Stripe Fee Calculator</h1>
+    <p class="sub">Fixed `$0.50`–`$0.80` per-transaction charges quietly eat <strong>25%–30%</strong> of a `$5` micro-product. Compare true net payout per sale, effective fee %, annual savings, and reverse-solve the list price required to hit your exact net profit goal.</p>
+
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2>1. Your Product Price &amp; Volume</h2>
+          <label class="f">Product List Price (USD)
+            <input type="number" id="priceUsd" value="19" min="0" step="1" />
+          </label>
+          <div class="quick-row">
+            <button type="button" class="chip" data-p="5">$5 Micro</button>
+            <button type="button" class="chip" data-p="9">$9 Kit</button>
+            <button type="button" class="chip" data-p="19">$19 Pro</button>
+            <button type="button" class="chip" data-p="49">$49 SaaS</button>
+            <button type="button" class="chip" data-p="99">$99 Bundle</button>
+          </div>
+          <label class="f">Estimated Sales / Month
+            <input type="number" id="monthlyUnits" value="50" min="0" step="5" />
+          </label>
+          <label class="f">International / Cross-Border Buyers: <strong id="intlLbl" style="color:#5eead4;">40%</strong>
+            <input type="range" id="intlPct" min="0" max="100" step="10" value="40" />
+          </label>
+        </div>
+
+        <div class="panel">
+          <h2>2. Reverse Price Solver ("I want to net $X")</h2>
+          <label class="f">Desired Net Take-Home per Sale (USD)
+            <input type="number" id="targetNet" value="15" min="0" step="1" />
+          </label>
+          <div class="tbl-wrap" style="margin-top:10px;">
+            <table class="tbl">
+              <thead>
+                <tr><th>Platform</th><th class="num">Required List Price</th></tr>
+              </thead>
+              <tbody id="revBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="kpi-row">
+          <div class="kpi hi">
+            <div class="kpi-l">Highest-Net MoR Platform</div>
+            <div class="kpi-v" id="kpiBestNet">$0.00</div>
+            <div class="kpi-s" id="kpiBestName">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Gumroad Direct Net / Sale</div>
+            <div class="kpi-v" id="kpiGumNet">$0.00</div>
+            <div class="kpi-s" id="kpiGumPct">Effective fee: 0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Annual MoR Fee Savings</div>
+            <div class="kpi-v" id="kpiGap">$0</div>
+            <div class="kpi-s">Best MoR vs. Gumroad Direct / yr</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Side-by-Side Payout Comparison</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>MoR?</th>
+                  <th class="num">Fee / Sale</th>
+                  <th class="num">Net / Sale</th>
+                  <th class="num">Eff. Fee %</th>
+                  <th class="num">Monthly Net</th>
+                </tr>
+              </thead>
+              <tbody id="feeBody"></tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" id="copyMdBtn">📋 Copy Markdown Table</button>
+            <span id="copyMsg" style="font-size:13px;color:#5eead4;align-self:center;"></span>
+          </div>
+          <p style="font-size:11.5px;color:#94a3b8;margin:10px 0 0;">Note: Estimates use standard published USD card rates (before payout wire/FX charges, PayPal differences, or optional subscriptions). MoR = Merchant of Record (handles global VAT/sales tax on your behalf).</p>
+        </div>
+
+        <div class="cta">
+          <h3>🚀 Shipping Your Own Zero-Backend Tool or Chrome Extension?</h3>
+          <p>Skip weeks of boilerplate. Grab our <strong>Zero-Backend Indie Shipping Kit ($6.75 w/ code LAUNCH25)</strong> — 17 MIT files including MV3 starter, Gumroad license verifier, CWS preflight CLI &amp; offline HTML bundler — or grab our <strong>$3.75 AI Coding Agent 50-Prompt Vault</strong>!</p>
+          <div class="btn-row" style="margin-top:0;">
+            <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/zero-backend-kit/LAUNCH25" target="_blank" rel="noopener">Zero-Backend Shipping Kit — $6.75 (25% Off)</a>
+            <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/ai-coding-vault/LAUNCH25" target="_blank" rel="noopener">🤖 50-Prompt Vault — $3.75</a>
+            <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">🎁 Free $0+ Starter Pack</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>100% Client-Side &amp; Open Source (MIT) · Published list fee estimates only; confirm exact rates in your provider dashboard.</span>
+      <span><a href="https://github.com/wei1212wei/creator-fee-calculator" target="_blank" rel="noopener">GitHub Source</a> · <a href="https://wei1212wei.github.io/?lang=en">All 19 Free Tools</a></span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { PLATFORMS, compareAllPlatforms, solveRequiredPrice, buildMarkdownFeeTable } from './fees.js';
+
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function fmt(n, digits = 2) {
+      return `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+    }
+
+    function render() {
+      const cfg = {
+        priceUsd: $('priceUsd').value,
+        monthlyUnits: $('monthlyUnits').value,
+        intlBuyerPct: $('intlPct').value
+      };
+      $('intlLbl').textContent = `${cfg.intlBuyerPct}%`;
+
+      const { rows, bestMorId } = compareAllPlatforms(cfg);
+      lastRows = rows;
+
+      const bestMor = rows.find((r) => r.id === bestMorId) || rows[0];
+      const gum = rows.find((r) => r.id === 'gumroad-direct') || rows[0];
+
+      $('kpiBestNet').textContent = fmt(bestMor.netPerSale);
+      $('kpiBestName').textContent = `${bestMor.name} (${bestMor.actualFeePct.toFixed(1)}% eff.)`;
+      $('kpiGumNet').textContent = fmt(gum.netPerSale);
+      $('kpiGumPct').textContent = `Effective fee: ${gum.actualFeePct.toFixed(1)}% (${fmt(gum.feePerSale)}/sale)`;
+      const annualDiff = Math.max(bestMor.annualNet - gum.annualNet, 0);
+      $('kpiGap').textContent = fmt(annualDiff, 0);
+
+      const tbody = $('feeBody');
+      tbody.replaceChildren();
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        const tdName = document.createElement('td');
+        const strong = document.createElement('strong');
+        strong.textContent = r.name;
+        tdName.appendChild(strong);
+        if (r.id === bestMorId) {
+          const b = document.createElement('span');
+          b.className = 'pill-best';
+          b.textContent = 'BEST MoR';
+          tdName.appendChild(b);
+        }
+        const sub = document.createElement('div');
+        sub.style.cssText = 'font-size:11.5px;color:#94a3b8;';
+        sub.textContent = r.note;
+        tdName.appendChild(sub);
+
+        const tdMor = document.createElement('td');
+        const mp = document.createElement('span');
+        mp.className = r.mor ? 'pill-mor' : 'pill-non';
+        mp.textContent = r.mor ? 'Yes' : 'No';
+        tdMor.appendChild(mp);
+
+        const tdFee = document.createElement('td'); tdFee.className = 'num'; tdFee.textContent = fmt(r.feePerSale);
+        const tdNet = document.createElement('td'); tdNet.className = 'num'; tdNet.style.fontWeight = '800'; tdNet.textContent = fmt(r.netPerSale);
+        const tdPct = document.createElement('td'); tdPct.className = 'num'; tdPct.textContent = `${r.actualFeePct.toFixed(1)}%`;
+        const tdMo = document.createElement('td'); tdMo.className = 'num'; tdMo.textContent = fmt(r.monthlyNet);
+        tr.append(tdName, tdMor, tdFee, tdNet, tdPct, tdMo);
+        tbody.appendChild(tr);
+      });
+
+      // Reverse solver
+      const targetNetUsd = $('targetNet').value;
+      const revBody = $('revBody');
+      revBody.replaceChildren();
+      PLATFORMS.forEach((p) => {
+        const req = solveRequiredPrice(p, { targetNetUsd, intlBuyerPct: cfg.intlBuyerPct });
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = p.name;
+        const td2 = document.createElement('td'); td2.className = 'num'; td2.style.fontWeight = '800'; td2.textContent = fmt(req);
+        tr.append(td1, td2);
+        revBody.appendChild(tr);
+      });
+    }
+
+    ['priceUsd', 'monthlyUnits', 'intlPct', 'targetNet'].forEach((id) => $(id).addEventListener('input', render));
+    document.querySelectorAll('.chip[data-p]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('priceUsd').value = btn.dataset.p;
+        render();
+      });
+    });
+
+    $('copyMdBtn').addEventListener('click', async () => {
+      const md = buildMarkdownFeeTable(lastRows, {
+        priceUsd: $('priceUsd').value,
+        monthlyUnits: $('monthlyUnits').value,
+        intlBuyerPct: $('intlPct').value
+      });
+      try {
+        await navigator.clipboard.writeText(md);
+        $('copyMsg').textContent = 'Markdown table copied!';
+      } catch {
+        $('copyMsg').textContent = 'Copy blocked by browser.';
+      }
+      setTimeout(() => { $('copyMsg').textContent = ''; }, 2400);
+    });
+
+    render();
+  </script>
+</body>
+</html>
