@@ -14,12 +14,37 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Digital Product & SaaS Payout Fee Comparison Calculator (2026–2027)",
-    "url": "https://wei1212wei.github.io/creator-fee-calculator/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Gumroad vs Lemon Squeezy vs Paddle vs Polar vs Stripe Fee Calculator",
+        "url": "https://wei1212wei.github.io/creator-fee-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which Merchant of Record has the lowest fee for digital products in 2026–2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Polar (4% + $0.40) and Paddle/Lemon Squeezy (5% + $0.50) generally take less per direct sale than Gumroad (10% + $0.50), while Stripe (2.9% + $0.30) is lowest on card fees but does not act as Merchant of Record for global VAT/sales tax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do fixed $0.50 transaction fees affect $5 micro-products?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a $5 product, a $0.50 fixed fee alone adds 10% to the percentage fee, pushing effective platform fees to 15%–26% unless you bundle products or use a reverse price solver."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <style>
@@ -75,9 +100,9 @@
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <strong>LocalFirst Indie Studio · 24 Free Zero-Backend Tools</strong>
+      <strong>LocalFirst Indie Studio · 30 Free Zero-Backend Tools</strong>
       <nav>
-        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 24 Tools</a>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 30 Tools</a>
         <a href="https://wei1212wei.github.io/creator-fee-calculator/" class="active">💳 Payout Fees</a>
         <a href="https://wei1212wei.github.io/freelance-1099-tax-calc/">🧾 1099 Tax</a>
         <a href="https://wei1212wei.github.io/freelance-rate-calculator/">💰 Rate Calc</a>
@@ -88,7 +113,7 @@
   </div>
 
   <div class="wrap">
-    <div class="badge">100% Browser-Local · Zero Sign-Up · 2026–2027 Merchant of Record vs. Stripe</div>
+    <div class="badge">100% Browser-Local · Zero Sign-Up · 2026–2027 Merchant of Record vs. Stripe</div><a href="https://weiwave3.gumroad.com/l/zero-backend-kit/LAUNCH25" target="_blank" rel="noopener" style="display:inline-block;background:rgba(251,191,36,0.14);color:#fde68a;border:1px solid rgba(251,191,36,0.45);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;text-decoration:none;margin-left:8px;margin-bottom:10px;">🚀 Zero-Backend Indie Shipping Kit ($6.75 w/ LAUNCH25) →</a>
     <h1>Gumroad vs. Lemon Squeezy vs. Paddle vs. Polar vs. Stripe Fee Calculator</h1>
     <p class="sub">Fixed `$0.50`–`$0.80` per-transaction charges quietly eat <strong>25%–30%</strong> of a `$5` micro-product. Compare true net payout per sale, effective fee %, annual savings, and reverse-solve the list price required to hit your exact net profit goal.</p>
 
